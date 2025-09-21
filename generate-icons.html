@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Icons</title>
+</head>
+<body>
+    <canvas id="canvas" style="border: 1px solid black;"></canvas>
+    <div>
+        <button onclick="generateIcon(16)">16x16</button>
+        <button onclick="generateIcon(32)">32x32</button>
+        <button onclick="generateIcon(48)">48x48</button>
+        <button onclick="generateIcon(128)">128x128</button>
+    </div>
+
+    <script>
+        function generateIcon(size) {
+            const canvas = document.getElementById('canvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = size;
+            canvas.height = size;
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, size, size);
+            
+            // Background circle
+            const centerX = size / 2;
+            const centerY = size / 2;
+            const radius = size * 0.4;
+            
+            ctx.fillStyle = '#F0F9FF';
+            ctx.strokeStyle = '#38BDF8';
+            ctx.lineWidth = Math.max(1, size / 32);
+            
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.stroke();
+            
+            // Wing shape (simplified for canvas)
+            const scale = size / 64;
+            ctx.strokeStyle = '#38BDF8';
+            ctx.fillStyle = '#E0F2FE';
+            ctx.lineWidth = Math.max(1, 3 * scale);
+            
+            ctx.beginPath();
+            ctx.moveTo(20 * scale, 45 * scale);
+            ctx.quadraticCurveTo(34 * scale, 54 * scale, 40 * scale, 48 * scale);
+            ctx.quadraticCurveTo(46 * scale, 34 * scale, 40 * scale, 30 * scale);
+            ctx.quadraticCurveTo(36 * scale, 12 * scale, 26 * scale, 16 * scale);
+            ctx.quadraticCurveTo(16 * scale, 38 * scale, 20 * scale, 45 * scale);
+            ctx.fill();
+            ctx.stroke();
+            
+            // Download
+            const link = document.createElement('a');
+            link.download = `icon${size}.png`;
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+    </script>
+</body>
+</html>
